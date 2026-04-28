@@ -1,22 +1,22 @@
-import { Plane } from "lucide-react";
+import logoSrc from "@/assets/threadpilot-logo.jpg";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
   className?: string;
+  /** kept for API compatibility — uploaded logo already includes wordmark */
   showWordmark?: boolean;
 }
 
-export const Logo = ({ className, showWordmark = true }: LogoProps) => {
+export const Logo = ({ className }: LogoProps) => {
   return (
-    <div className={cn("flex items-center gap-2", className)}>
-      <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-brand shadow-glow">
-        <Plane className="h-4 w-4 -rotate-45 text-brand-foreground" strokeWidth={2.5} />
-      </div>
-      {showWordmark && (
-        <span className="text-lg font-bold tracking-tight text-foreground">
-          Thread<span className="text-brand">Pilot</span>
-        </span>
-      )}
+    <div className={cn("flex items-center", className)}>
+      <img
+        src={logoSrc}
+        alt="ThreadPilot"
+        width={140}
+        height={36}
+        className="h-9 w-auto object-contain mix-blend-multiply dark:mix-blend-screen dark:invert"
+      />
     </div>
   );
 };
