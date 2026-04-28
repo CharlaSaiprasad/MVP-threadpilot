@@ -16,14 +16,8 @@ export const HeroSection = () => {
         </div>
 
         {/* Headline */}
-        <h1 className="mx-auto max-w-4xl text-center text-4xl font-bold leading-[1.05] tracking-tight text-balance text-foreground md:text-6xl lg:text-7xl animate-fade-in">
-          Pilot your inbox at the
-          <span className="relative mx-3 inline-block">
-            <span className="relative z-10 bg-gradient-brand bg-clip-text text-transparent">
-              speed of thought
-            </span>
-            <span className="absolute -inset-1 -z-0 rounded-lg bg-brand/10 blur-xl" />
-          </span>
+        <h1 className="mx-auto max-w-4xl text-center text-4xl font-bold leading-[1.05] tracking-tight text-balance md:text-6xl lg:text-7xl animate-fade-in" style={{ color: "#1a1a1a" }}>
+          Pilot your inbox at the speed of thought
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-center text-lg text-muted-foreground text-balance md:text-xl animate-fade-in">
