@@ -2,95 +2,125 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* ThreadPilot Design System
+   Premium technical-professional SaaS aesthetic
+   All colors HSL.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Warm White light mode */
+    --background: 90 11% 95%;          /* #F2F4F2 */
+    --foreground: 195 6% 23%;          /* #373D3F charcoal */
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 195 6% 23%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 195 6% 23%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 195 6% 23%;             /* Charcoal */
+    --primary-foreground: 90 11% 97%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 90 8% 90%;
+    --secondary-foreground: 195 6% 23%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 90 8% 92%;
+    --muted-foreground: 198 8% 36%;    /* slate */
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 167 58% 57%;             /* #4FD2B4 teal/mint */
+    --accent-foreground: 195 6% 15%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 195 8% 86%;
+    --input: 195 8% 86%;
+    --ring: 167 58% 57%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    --sidebar-background: 0 0% 98%;
+    /* Brand tokens */
+    --brand: 167 58% 57%;
+    --brand-foreground: 195 6% 15%;
+    --brand-glow: 167 70% 65%;
+    --charcoal: 195 6% 23%;
+    --slate: 198 8% 36%;
+    --warm-white: 90 11% 95%;
+    --syntax-carbon: 200 8% 10%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    /* Gradients */
+    --gradient-brand: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand-glow)) 100%);
+    --gradient-hero: radial-gradient(ellipse 80% 60% at 50% 0%, hsl(var(--brand) / 0.15), transparent 70%);
+    --gradient-surface: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(90 8% 92%) 100%);
+    --gradient-dark: linear-gradient(135deg, hsl(195 6% 15%) 0%, hsl(200 8% 10%) 100%);
 
-    --sidebar-primary: 240 5.9% 10%;
+    /* Shadows */
+    --shadow-elegant: 0 10px 40px -10px hsl(195 6% 23% / 0.15);
+    --shadow-glow: 0 0 60px -10px hsl(var(--brand) / 0.45);
+    --shadow-card: 0 1px 3px hsl(195 6% 23% / 0.06), 0 8px 24px -8px hsl(195 6% 23% / 0.08);
+    --shadow-snap: -20px 20px 60px -15px hsl(195 6% 23% / 0.25);
 
-    --sidebar-primary-foreground: 0 0% 98%;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-snap: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 195 6% 23%;
+    --sidebar-primary: 167 58% 57%;
+    --sidebar-primary-foreground: 195 6% 15%;
+    --sidebar-accent: 90 8% 92%;
+    --sidebar-accent-foreground: 195 6% 23%;
+    --sidebar-border: 195 8% 86%;
+    --sidebar-ring: 167 58% 57%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Syntax Carbon dark mode */
+    --background: 200 8% 10%;
+    --foreground: 90 11% 95%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 200 8% 13%;
+    --card-foreground: 90 11% 95%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 200 8% 13%;
+    --popover-foreground: 90 11% 95%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 167 58% 57%;
+    --primary-foreground: 200 8% 10%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 200 8% 16%;
+    --secondary-foreground: 90 11% 95%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 200 8% 16%;
+    --muted-foreground: 198 8% 65%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 167 58% 57%;
+    --accent-foreground: 200 8% 10%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 90 11% 95%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 200 8% 20%;
+    --input: 200 8% 20%;
+    --ring: 167 58% 57%;
+
+    --gradient-brand: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand-glow)) 100%);
+    --gradient-hero: radial-gradient(ellipse 80% 60% at 50% 0%, hsl(var(--brand) / 0.18), transparent 70%);
+    --gradient-surface: linear-gradient(180deg, hsl(200 8% 10%) 0%, hsl(200 8% 7%) 100%);
+
+    --shadow-elegant: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 60px -10px hsl(var(--brand) / 0.5);
+    --shadow-card: 0 1px 3px hsl(0 0% 0% / 0.3), 0 8px 24px -8px hsl(0 0% 0% / 0.4);
+    --shadow-snap: -20px 20px 60px -15px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 200 8% 8%;
+    --sidebar-foreground: 90 11% 95%;
+    --sidebar-primary: 167 58% 57%;
+    --sidebar-primary-foreground: 200 8% 10%;
+    --sidebar-accent: 200 8% 16%;
+    --sidebar-accent-foreground: 90 11% 95%;
+    --sidebar-border: 200 8% 18%;
+    --sidebar-ring: 167 58% 57%;
   }
 }
 
@@ -99,7 +129,48 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer utilities {
+  .bg-gradient-brand {
+    background: var(--gradient-brand);
+  }
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .bg-gradient-surface {
+    background: var(--gradient-surface);
+  }
+  .bg-gradient-dark {
+    background: var(--gradient-dark);
+  }
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-snap {
+    box-shadow: var(--shadow-snap);
+  }
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  .transition-snap {
+    transition: var(--transition-snap);
+  }
+  .text-balance {
+    text-wrap: balance;
   }
 }
