@@ -1,7 +1,7 @@
 import { CheckSquare, Sparkles, ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-augmented-inbox.jpg";
 import { Link } from "react-router-dom";
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 
 export const HeroSection = () => {
   return (
