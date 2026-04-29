@@ -44,6 +44,20 @@ const Stat = ({ icon: Icon, label, value, sub }: any) => (
 
 const Dashboard = () => {
   const [tone, setTone] = useState<Tone>("Professional");
+  const [signups, setSignups] = useState<Signup[]>([]);
+  const [loadingSignups, setLoadingSignups] = useState(true);
+
+  useEffect(() => {
+    const load = async () => {
+      const { data, error } = await supabase
+        .from("signups")
+        .select("id, name, email, created_at")
+        .order("created_at", { ascending: false });
+      if (!error && data) setSignups(data as Signup[]);
+      setLoadingSignups(false);
+    };
+    load();
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">
