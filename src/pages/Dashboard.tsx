@@ -1,10 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Clock, Layers, ListChecks, Settings, Mail, ArrowUpRight } from "lucide-react";
+import { Clock, Layers, ListChecks, Settings, Mail, ArrowUpRight, Users } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { FlightBriefSidebar } from "@/components/FlightBriefSidebar";
 import { cn } from "@/lib/utils";
+import { supabase } from "@/integrations/supabase/client";
+
+type Signup = {
+  id: string;
+  name: string;
+  email: string;
+  created_at: string;
+};
 
 const tones = ["Professional", "Casual", "Direct"] as const;
 type Tone = typeof tones[number];
@@ -36,6 +44,20 @@ const Stat = ({ icon: Icon, label, value, sub }: any) => (
 
 const Dashboard = () => {
   const [tone, setTone] = useState<Tone>("Professional");
+  const [signups, setSignups] = useState<Signup[]>([]);
+  const [loadingSignups, setLoadingSignups] = useState(true);
+
+  useEffect(() => {
+    const load = async () => {
+      const { data, error } = await supabase
+        .from("signups")
+        .select("id, name, email, created_at")
+        .order("created_at", { ascending: false });
+      if (!error && data) setSignups(data as Signup[]);
+      setLoadingSignups(false);
+    };
+    load();
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">
