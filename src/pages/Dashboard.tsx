@@ -1,10 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Clock, Layers, ListChecks, Settings, Mail, ArrowUpRight } from "lucide-react";
+import { Clock, Layers, ListChecks, Settings, Mail, ArrowUpRight, Users } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { FlightBriefSidebar } from "@/components/FlightBriefSidebar";
 import { cn } from "@/lib/utils";
+import { supabase } from "@/integrations/supabase/client";
+
+type Signup = {
+  id: string;
+  name: string;
+  email: string;
+  created_at: string;
+};
 
 const tones = ["Professional", "Casual", "Direct"] as const;
 type Tone = typeof tones[number];
