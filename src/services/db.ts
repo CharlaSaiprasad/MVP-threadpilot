@@ -57,14 +57,16 @@ export async function getAll<T = unknown>(
   const from = (Math.max(page, 1) - 1) * safePageSize;
   const to = from + safePageSize - 1;
 
-  let query = supabase
+  // Cast to any: chaining typed filters across an unknown table name pushes
+  // supabase-js's generic depth past TS's limit. RLS still enforces access.
+  let query: any = supabase
     .from(table)
     .select(select, { count: "exact" })
     .range(from, to);
 
   for (const [col, val] of Object.entries(filters)) {
     if (val === undefined || val === null) continue;
-    query = query.eq(col, val as never);
+    query = query.eq(col, val);
   }
 
   if (search?.query?.trim()) {
