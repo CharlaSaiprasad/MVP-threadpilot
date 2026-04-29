@@ -71,6 +71,11 @@ const Dashboard = () => {
             </span>
           </div>
           <div className="flex items-center gap-2">
+            <Link to="/admin">
+              <Button variant="ghost" size="sm">
+                <Users className="h-4 w-4" /> Admin
+              </Button>
+            </Link>
             <Button variant="ghost" size="sm">
               <Settings className="h-4 w-4" /> Settings
             </Button>
