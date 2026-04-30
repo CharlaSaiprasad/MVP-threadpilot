@@ -13,9 +13,9 @@ export const Logo = ({ className }: LogoProps) => {
       <img
         src={logoSrc}
         alt="ThreadPilot"
-        width={140}
-        height={36}
-        className="h-10 w-auto max-w-[160px] object-contain object-left mix-blend-multiply dark:mix-blend-screen dark:invert"
+        width={192}
+        height={48}
+        className="h-12 w-auto max-w-[200px] object-contain object-left"
       />
     </div>
   );
