@@ -39,11 +39,12 @@ export const SiteHeader = () => {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full bg-white transition-smooth",
+        "sticky top-0 z-50 w-full transition-smooth",
         scrolled && "border-b border-border/60 shadow-sm"
       )}
+      style={{ backgroundColor: "#FFFFFF" }}
     >
-      <div className="container flex h-20 items-center justify-between">
+      <div className="container flex min-h-[84px] items-center justify-between py-0">
         <Link to="/" aria-label="ThreadPilot home">
           <Logo />
         </Link>
