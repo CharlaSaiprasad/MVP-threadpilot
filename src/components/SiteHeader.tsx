@@ -42,14 +42,14 @@ export const SiteHeader = () => {
       }}
     >
       <div
-        className="flex items-center w-full px-6 lg:px-10"
+        className="flex items-center w-full pl-4 pr-6 lg:pl-6 lg:pr-10"
         style={{
-          minHeight: "72px",
+          minHeight: "88px",
           backgroundColor: "#FFFFFF",
           borderRadius: 0,
         }}
       >
-        <Link to="/" aria-label="ThreadPilot home" className="flex items-center mr-auto">
+        <Link to="/" aria-label="ThreadPilot home" className="flex items-center mr-auto py-2">
           <Logo />
         </Link>
 
