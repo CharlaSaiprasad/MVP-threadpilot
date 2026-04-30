@@ -6,17 +6,9 @@ import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 
 export const SiteHeader = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
   const { pathname } = useLocation();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     const isDark = document.documentElement.classList.contains("dark");
@@ -38,24 +30,26 @@ export const SiteHeader = () => {
 
   return (
     <header
-      className={cn("sticky top-4 z-50 w-full transition-smooth")}
+      className="sticky top-0 z-50 w-full"
       style={{
+        backgroundColor: "#FFFFFF",
+        opacity: 1,
+        borderBottom: "1px solid #EEEEEE",
+        borderRadius: 0,
+        margin: 0,
         backdropFilter: "none",
         WebkitBackdropFilter: "none",
-        background: "transparent",
       }}
     >
       <div
-        className="container mx-auto flex items-center justify-between px-6"
+        className="flex items-center w-full px-6 lg:px-10"
         style={{
-          backgroundColor: "#FFFFFF",
-          opacity: 1,
-          borderRadius: "9999px",
-          boxShadow: "0 4px 20px -4px rgba(0,0,0,0.12), 0 2px 6px -2px rgba(0,0,0,0.08)",
           minHeight: "72px",
-          backdropFilter: "none",
-        }}>
-        <Link to="/" aria-label="ThreadPilot home">
+          backgroundColor: "#FFFFFF",
+          borderRadius: 0,
+        }}
+      >
+        <Link to="/" aria-label="ThreadPilot home" className="flex items-center mr-auto">
           <Logo />
         </Link>
 
@@ -74,7 +68,7 @@ export const SiteHeader = () => {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 md:flex ml-8">
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
