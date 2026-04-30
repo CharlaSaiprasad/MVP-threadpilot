@@ -12,11 +12,15 @@ export const Logo = ({ className }: LogoProps) => {
       <img
         src={logoSrc}
         alt="ThreadPilot"
+        decoding="async"
         style={{
-          height: "55px",
+          height: "72px",
           width: "auto",
+          maxWidth: "none",
           objectFit: "contain",
           display: "block",
+          background: "transparent",
+          imageRendering: "auto",
         }}
       />
     </div>
