@@ -3,19 +3,30 @@ import { cn } from "@/lib/utils";
 
 interface LogoProps {
   className?: string;
-  /** kept for API compatibility — uploaded logo already includes wordmark */
   showWordmark?: boolean;
 }
 
 export const Logo = ({ className }: LogoProps) => {
   return (
-    <div className={cn("flex items-center", className)}>
+    <div
+      className={cn("flex items-center justify-center bg-white overflow-hidden", className)}
+      style={{
+        height: "50px !important" as any,
+        width: "50px",
+        aspectRatio: "1 / 1",
+        borderRadius: "50%",
+        flexShrink: 0,
+      }}
+    >
       <img
         src={logoSrc}
         alt="ThreadPilot"
-        height={60}
-        className="object-contain object-left block"
-        style={{ height: "60px", width: "auto", maxWidth: "none" }}
+        style={{
+          height: "50px",
+          width: "50px",
+          objectFit: "contain",
+          display: "block",
+        }}
       />
     </div>
   );
