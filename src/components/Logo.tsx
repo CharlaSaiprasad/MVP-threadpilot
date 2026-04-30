@@ -8,22 +8,13 @@ interface LogoProps {
 
 export const Logo = ({ className }: LogoProps) => {
   return (
-    <div
-      className={cn("flex items-center justify-center bg-white overflow-hidden", className)}
-      style={{
-        height: "50px !important" as any,
-        width: "50px",
-        aspectRatio: "1 / 1",
-        borderRadius: "50%",
-        flexShrink: 0,
-      }}
-    >
+    <div className={cn("flex items-center", className)}>
       <img
         src={logoSrc}
         alt="ThreadPilot"
         style={{
-          height: "50px",
-          width: "50px",
+          height: "55px",
+          width: "auto",
           objectFit: "contain",
           display: "block",
         }}
