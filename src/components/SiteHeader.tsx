@@ -38,13 +38,23 @@ export const SiteHeader = () => {
 
   return (
     <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-smooth",
-        scrolled && "border-b border-border/60 shadow-sm"
-      )}
-      style={{ backgroundColor: "#FFFFFF" }}
+      className={cn("sticky top-4 z-50 w-full transition-smooth")}
+      style={{
+        backdropFilter: "none",
+        WebkitBackdropFilter: "none",
+        background: "transparent",
+      }}
     >
-      <div className="container flex min-h-[84px] items-center justify-between py-0">
+      <div
+        className="container mx-auto flex items-center justify-between px-6"
+        style={{
+          backgroundColor: "#FFFFFF",
+          opacity: 1,
+          borderRadius: "9999px",
+          boxShadow: "0 4px 20px -4px rgba(0,0,0,0.12), 0 2px 6px -2px rgba(0,0,0,0.08)",
+          minHeight: "72px",
+          backdropFilter: "none",
+        }}>
         <Link to="/" aria-label="ThreadPilot home">
           <Logo />
         </Link>
