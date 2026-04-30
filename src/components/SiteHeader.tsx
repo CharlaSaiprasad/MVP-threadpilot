@@ -34,22 +34,23 @@ export const SiteHeader = () => {
       style={{
         backgroundColor: "#FFFFFF",
         opacity: 1,
-        borderBottom: "1px solid #EEEEEE",
+        borderBottom: "1px solid #E7E9EB",
         borderRadius: 0,
         margin: 0,
         backdropFilter: "none",
         WebkitBackdropFilter: "none",
+        width: "100%",
       }}
     >
       <div
-        className="flex items-center w-full pl-4 pr-6 lg:pl-6 lg:pr-10"
+        className="flex items-center w-full pr-6 lg:pr-10"
         style={{
-          minHeight: "88px",
+          paddingLeft: "24px",
           backgroundColor: "#FFFFFF",
           borderRadius: 0,
         }}
       >
-        <Link to="/" aria-label="ThreadPilot home" className="flex items-center mr-auto py-2">
+        <Link to="/" aria-label="ThreadPilot home" className="flex items-center mr-auto py-2" style={{ borderRadius: 0 }}>
           <Logo />
         </Link>
 
